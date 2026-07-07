@@ -18,6 +18,10 @@ try {
   console.log("PORT:", result.parsed.PORT, "Type:", typeof result.parsed.PORT);
   console.log("DATABASE_URL:", result.parsed.DATABASE_URL);
   
-} catch (e) {
-  console.log(" Caught error:\n", e.message);
+}  catch (e) {
+  if (e instanceof Error) {
+    console.log("Caught error:\n", e.message);
+  } else {
+    console.log("Caught error:\n", e);
+  }
 }
